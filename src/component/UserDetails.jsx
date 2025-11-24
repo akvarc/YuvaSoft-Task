@@ -12,31 +12,27 @@ const UserDetails = () => {
     loading: userLoading,
     error: userError,
   } = useFetch(`https://jsonplaceholder.typicode.com/users/${id}`);
-  if (userLoading) {
-    return <Loading />;
-  }
-  if (userError){
-    return <Error/>
-  }
+
+  if (userLoading) return <Loading />;
+  if (userError) return <Error />;
+
   return (
-    <><div className="mt-20 ">
-      <h1 className="text-3xl font-bold mb-4">Name : {user.name}</h1>
-      <div className="font-semibold"><p>UserName : {user.name}</p>
-      <p>Email: {user.email}</p>
-      <p>Phone: {user.phone}</p>
-      <div className="flex justify-center">
-        Full Address : {" "}
-        <p>
-          Street : {user.address.street},Suite : {user.address.suite},City:{user.address.city},
-          Zipcode :{user.address.zipcode}
-        </p>
+    <div className="mt-10 max-w-3xl mx-auto p-4 sm:p-6 bg-white rounded-lg shadow">
+      <h1 className="text-2xl sm:text-3xl font-bold mb-4 text-center">
+        Name: {user.name}
+      </h1>
+      <div className="text-base sm:text-lg font-semibold space-y-2">
+        <p>Username: {user.username}</p>
+        <p>Email: {user.email}</p>
+        <p>Phone: {user.phone}</p>
+        <div>
+          <p>Full Address: {user.address.street}, {user.address.suite}, {user.address.city}, {user.address.zipcode}</p>
+        </div>
+        <p>City: {user.address.city}</p>
+        <p>Company: {user.company.name}</p>
       </div>
-      <p>City: {user.address.city}</p>
-      <p>Company: {user.company.name}</p>
-      </div>
-      <hr className="my-8 w-300 m-auto" />
-      </div>
-    </>
+      <hr className="my-6 border-gray-300" />
+    </div>
   );
 };
 

@@ -7,7 +7,7 @@ const UserCard = ({user}) => {
         navigate(`/user/${user.id}`)
     }
   return (
-    <div onClick={handleClick} className='border p-3 w-100 hover:scale-104 shadow-lg rounded-xl hover:bg-stone-200'>
+    <div onClick={handleClick} className='border p-3 w-90 hover:scale-104 shadow-lg rounded-xl  hover:bg-stone-200'>
         <h1 className='text-xl'>
            Name: {user.name}
         </h1>

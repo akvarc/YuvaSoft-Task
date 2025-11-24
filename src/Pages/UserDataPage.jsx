@@ -13,12 +13,11 @@ const UserDataPage = () => {
   const [sortOrder, setSortOrder] = useState(
     localStorage.getItem("sortOrder") || "asc"
   );
-  const {
-    data,
-    loading: isLoading,
-    error,
-  } = useFetch("https://jsonplaceholder.typicode.com/users");
+  const { data, loading: isLoading, error } = useFetch(
+    "https://jsonplaceholder.typicode.com/users"
+  );
   const users = data || [];
+
   useEffect(() => {
     localStorage.setItem("searchInput", input);
   }, [input]);
@@ -74,6 +73,7 @@ const UserDataPage = () => {
         : valB.localeCompare(valA);
     });
   }
+
   useEffect(() => {
     if (filteredUser.length === 0) return;
     setFilteredUser((prev) => sortList(prev));
@@ -84,17 +84,17 @@ const UserDataPage = () => {
   }
 
   return (
-    <div>
-      <div className="flex justify-center mt-20">
+    <div className="p-4">
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-2 mt-10">
         <input
           type="text"
-          className="border px-2 py-1 w-80 rounded-md"
+          className="border px-2 py-1 w-full sm:w-80 rounded-md"
           value={input}
           onChange={handleInput}
-          placeholder="search"
+          placeholder="Search"
         />
         <select
-          className="border px-2 py-1 rounded-md ml-2"
+          className="border px-2 py-1 rounded-md w-full sm:w-auto"
           value={sortField}
           onChange={(e) => setSortField(e.target.value)}
         >
@@ -103,7 +103,7 @@ const UserDataPage = () => {
           <option value="city">City</option>
         </select>
         <select
-          className="border px-2 py-1 rounded-md ml-2"
+          className="border px-2 py-1 rounded-md w-full sm:w-auto"
           value={sortOrder}
           onChange={(e) => setSortOrder(e.target.value)}
         >
@@ -111,11 +111,13 @@ const UserDataPage = () => {
           <option value="desc">Descending</option>
         </select>
       </div>
+
       {isLoading && <Loading />}
       {input && filteredUser.length === 0 && <Empty />}
-      <div className="mt-30 grid grid-cols-1 grid-cols-3 gap-5 ml-30 p-5">
-        {filteredUser.map((a) => (
-          <UserCard key={a.id} user={a} />
+
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {filteredUser.map((user) => (
+          <UserCard key={user.id} user={user} />
         ))}
       </div>
     </div>
